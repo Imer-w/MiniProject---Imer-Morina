@@ -1,11 +1,131 @@
-<!DOCTYPE html>
-<html>
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>To Do App</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Smart To-Do Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>My To Do App</h1>
-    <p>This is my mini project</p>
-    <button>Add Task</button>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__content">
+                <p class="eyebrow">Organized productivity</p>
+                <h1>Plan your day with more clarity and less chaos.</h1>
+                <p class="hero__text">
+                    TaskFlow helps you capture tasks, track progress, and stay focused with a cleaner,
+                    more professional workspace.
+                </p>
+            </div>
+            <div class="hero__badge">
+                <span>Focused Mode</span>
+                <strong id="current-date"></strong>
+            </div>
+        </header>
+
+        <main class="app-card">
+            <section class="panel panel--form">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">Quick capture</p>
+                        <h2>Add a new task</h2>
+                    </div>
+                    <p class="section-copy">Create tasks with priority and keep your workflow under control.</p>
+                </div>
+
+                <form class="task-form" id="task-form">
+                    <div class="input-group">
+                        <label for="task-input">Task name</label>
+                        <input type="text" id="task-input" placeholder="Example: Finish UI redesign" maxlength="80" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="task-category">Category</label>
+                            <select id="task-category">
+                                <option value="Work">Work</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Study">Study</option>
+                                <option value="Health">Health</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority">
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Add task</button>
+                </form>
+            </section>
+
+            <section class="panel panel--overview">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">Overview</p>
+                        <h2>Your progress</h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-box">
+                        <span>Total tasks</span>
+                        <strong id="total-tasks">0</strong>
+                    </article>
+                    <article class="stat-box">
+                        <span>Completed</span>
+                        <strong id="completed-tasks">0</strong>
+                    </article>
+                    <article class="stat-box">
+                        <span>Pending</span>
+                        <strong id="pending-tasks">0</strong>
+                    </article>
+                </div>
+
+                <div class="toolbar">
+                    <div class="filters" id="filters">
+                        <button class="filter-btn is-active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                    <button class="ghost-btn" id="clear-completed" type="button">Clear completed</button>
+                </div>
+
+                <div class="task-list" id="task-list"></div>
+
+                <template id="task-template">
+                    <article class="task-item">
+                        <button class="task-toggle" type="button" aria-label="Toggle task status"></button>
+                        <div class="task-content">
+                            <div class="task-topline">
+                                <h3 class="task-title"></h3>
+                                <span class="priority-pill"></span>
+                            </div>
+                            <div class="task-meta">
+                                <span class="task-category"></span>
+                                <span class="task-date"></span>
+                            </div>
+                        </div>
+                        <button class="delete-btn" type="button" aria-label="Delete task">Delete</button>
+                    </article>
+                </template>
+
+                <div class="empty-state" id="empty-state">
+                    <h3>No tasks yet</h3>
+                    <p>Start by adding your first task and build a cleaner daily routine.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
